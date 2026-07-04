@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}{{ meta.title }}{% endblock %}
+
+{% block content %}
+<section class="page-hero compact">
+  <div class="page-hero-bg portfolio-bg"></div>
+  <div class="page-hero-content reveal">
+    <p class="eyebrow">Project Showcase</p>
+    <h1>Modern project showcase for homes, apartments, villas, and commercial interiors.</h1>
+  </div>
+</section>
+
+<section class="section">
+  <div class="filter-row" data-filter-row>
+    {% for category in portfolio_categories %}
+      <button class="filter-chip {{ 'active' if loop.first }}" type="button" data-filter="{{ category }}">{{ category }}</button>
+    {% endfor %}
+  </div>
+  <div class="portfolio-grid large">
+    {% for item in portfolio %}
+      <article class="portfolio-card project-card reveal" data-category="{{ item.category }}" id="{{ item.category|lower }}">
+        <img src="{{ item.image }}" alt="{{ item.name }}" loading="lazy">
+        <div>
+          <span>{{ item.category }} | {{ item.location }}</span>
+          <h3>{{ item.name }}</h3>
+          <p>{{ item.description }}</p>
+          <button class="text-link" type="button" data-lightbox data-image="{{ item.image }}" data-title="{{ item.name }}" data-copy="{{ item.description }}">Preview</button>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+
+<div class="lightbox" data-lightbox-modal aria-hidden="true">
+  <button class="lightbox-close" type="button" data-lightbox-close aria-label="Close preview">Close</button>
+  <div class="lightbox-panel">
+    <img src="" alt="" data-lightbox-image>
+    <div>
+      <h2 data-lightbox-title></h2>
+      <p data-lightbox-copy></p>
+    </div>
+  </div>
+</div>
+{% endblock %}

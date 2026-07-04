@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}{{ meta.title }}{% endblock %}
+
+{% block content %}
+<section class="page-hero compact">
+  <div class="page-hero-bg services-bg"></div>
+  <div class="page-hero-content reveal">
+    <p class="eyebrow">Services</p>
+    <h1>Detailed interior design services for premium homes and commercial spaces.</h1>
+  </div>
+</section>
+
+<section class="section service-stack">
+  {% for service in services %}
+    <article class="service-showcase reveal">
+      <div class="service-showcase-copy">
+        <span class="icon-badge">{{ service.icon }}</span>
+        <h2>{{ service.title }}</h2>
+        <p>{{ service.description }}</p>
+        <div class="mini-columns">
+          <div>
+            <h3>Benefits</h3>
+            <ul class="gold-list">
+              {% for benefit in service.benefits %}<li>{{ benefit }}</li>{% endfor %}
+            </ul>
+          </div>
+          <div>
+            <h3>Features</h3>
+            <ul class="gold-list">
+              {% for feature in service.features %}<li>{{ feature }}</li>{% endfor %}
+            </ul>
+          </div>
+        </div>
+        <h3>Process</h3>
+        <div class="process-pills">
+          {% for step in service.process %}<span>{{ step }}</span>{% endfor %}
+        </div>
+      </div>
+      <div class="service-gallery">
+        {% for image in service.gallery %}
+          <img src="{{ image }}" alt="{{ service.title }} gallery image {{ loop.index }}" loading="lazy">
+        {% endfor %}
+      </div>
+    </article>
+  {% endfor %}
+</section>
+{% endblock %}

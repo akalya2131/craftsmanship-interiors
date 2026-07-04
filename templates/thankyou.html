@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}{{ meta.title }}{% endblock %}
+
+{% block content %}
+<section class="thankyou-section reveal">
+  <div class="glass thankyou-card">
+    <p class="eyebrow">Enquiry Received</p>
+    <h1>Thank you for reaching out.</h1>
+    <p>Craftsmanship Interiors will review your project details and contact you shortly. For urgent enquiries, call <a href="tel:+919342109049">{{ brand.phone }}</a>.</p>
+    <a class="btn primary" href="{{ url_for('index') }}">Back to Home</a>
+  </div>
+</section>
+{% endblock %}

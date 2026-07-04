@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}Page Not Found | Craftsmanship Interiors{% endblock %}
+
+{% block content %}
+<section class="thankyou-section reveal">
+  <div class="glass thankyou-card">
+    <p class="eyebrow">404</p>
+    <h1>This page is not part of the design plan.</h1>
+    <p>Return to the homepage or book a consultation with Craftsmanship Interiors.</p>
+    <a class="btn primary" href="{{ url_for('index') }}">Go Home</a>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block title %}{{ meta.title }}{% endblock %}
+
+{% block content %}
+<section class="page-hero compact">
+  <div class="page-hero-bg contact-bg"></div>
+  <div class="page-hero-content reveal">
+    <p class="eyebrow">Contact</p>
+    <h1>Book a free consultation for your luxury interior project.</h1>
+  </div>
+</section>
+
+<section class="section contact-layout">
+  <form class="enquiry-form glass reveal" action="{{ url_for('contact') }}" method="post" novalidate data-enquiry-form>
+    <label>Name
+      <input type="text" name="name" value="{{ form.get('name', '') }}" required minlength="2">
+    </label>
+    <label>Phone Number
+      <input type="tel" name="phone" value="{{ form.get('phone', '') }}" required pattern="[0-9+\-\s()]{8,20}">
+    </label>
+    <label>Email
+      <input type="email" name="email" value="{{ form.get('email', '') }}">
+    </label>
+    <label>Project Type
+      <select name="service" required>
+        <option value="">Select project type</option>
+        {% for service in services %}
+          <option value="{{ service.title }}" {{ 'selected' if form.get('service') == service.title }}>{{ service.title }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>Budget Range
+      <select name="budget">
+        <option value="">Select budget range</option>
+        {% for budget in ["Below 5 Lakhs", "5-10 Lakhs", "10-25 Lakhs", "25 Lakhs+"] %}
+          <option value="{{ budget }}" {{ 'selected' if form.get('budget') == budget }}>{{ budget }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label class="wide">Message
+      <textarea name="message" rows="5" placeholder="Tell us about your property, location, timeline, and design goals.">{{ form.get('message', '') }}</textarea>
+    </label>
+    <p class="form-error wide" data-form-error></p>
+    <button class="btn primary wide" type="submit">Submit Enquiry</button>
+  </form>
+
+  <aside class="contact-card reveal">
+    <p class="eyebrow">Studio Details</p>
+    <h2>{{ brand.name }}</h2>
+    <p><strong>Phone Number:</strong> <a href="tel:+919342109049">{{ brand.phone }}</a></p>
+    <p><strong>Address:</strong> {{ brand.location }}</p>
+    <p><strong>Business Hours:</strong> Monday to Saturday, 10:00 AM - 7:00 PM</p>
+    <div class="map-frame">
+      <iframe title="Craftsmanship Interiors map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Maduravoyal%20Chennai%20600095&output=embed"></iframe>
+    </div>
+  </aside>
+</section>
+
+<section class="section faq-section">
+  <div class="section-heading reveal">
+    <p class="eyebrow">FAQ</p>
+    <h2>Frequently asked questions.</h2>
+  </div>
+  <div class="faq-list">
+    {% for q, a in [
+      ("Do you handle turnkey interiors?", "Yes. We support design, material selection, sourcing, execution coordination, and final handover."),
+      ("Do you design both homes and commercial spaces?", "Yes. We work on residential interiors, commercial interiors, kitchens, bedrooms, wardrobes, false ceilings, and renovations."),
+      ("How do I start?", "Submit the enquiry form or call the studio. We begin with a consultation to understand your space, budget, and goals."),
+      ("Can you work within a defined budget?", "Yes. We discuss scope and budget early so recommendations stay practical and transparent.")
+    ] %}
+      <details class="faq-item reveal">
+        <summary>{{ q }}</summary>
+        <p>{{ a }}</p>
+      </details>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

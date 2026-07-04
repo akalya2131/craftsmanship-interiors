@@ -1,0 +1,180 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero hero-full">
+  <div class="hero-bg" role="img" aria-label="Luxury interior design hero background"></div>
+  <div class="hero-content reveal">
+    <p class="eyebrow">Craftsmanship Interiors Chennai</p>
+    <h1>Crafting Timeless Interiors That Reflect Your Lifestyle</h1>
+    <p class="hero-copy">Luxury residential and commercial interior design solutions tailored to your vision.</p>
+    <div class="hero-actions">
+      <a class="btn ghost" href="{{ url_for('portfolio') }}">View Portfolio</a>
+      <a class="btn primary" href="{{ url_for('contact') }}">Book Free Consultation</a>
+    </div>
+  </div>
+  <aside class="hero-card glass reveal">
+    <span>Founder-Led Studio</span>
+    <strong>Mary Kalpana</strong>
+    <p>Premium turnkey interiors with thoughtful planning, refined materials, and end-to-end execution.</p>
+  </aside>
+</section>
+
+<section class="section split-feature">
+  <div class="feature-copy reveal">
+    <p class="eyebrow">Welcome to Craftsmanship Interiors</p>
+    <h2>Welcome to Craftsmanship Interiors</h2>
+    <p>Craftsmanship Interiors specializes in premium residential and commercial interior solutions. We transform ordinary spaces into extraordinary experiences through creativity, functionality, and exceptional craftsmanship.</p>
+    <a class="btn primary" href="{{ url_for('about') }}">Explore Our Story</a>
+  </div>
+  <div class="image-panel reveal">
+    <img src="https://images.unsplash.com/photo-1600210491892-03d54c0aaf87?auto=format&fit=crop&w=1200&q=80" alt="Elegant luxury living room interior" loading="lazy">
+  </div>
+</section>
+
+<section class="section dark-band">
+  <div class="section-heading centered reveal">
+    <p class="eyebrow">Services</p>
+    <h2>Premium design services for every important space.</h2>
+  </div>
+  <div class="service-grid luxury-grid">
+    {% for icon, title, summary in home_services %}
+      <article class="service-card reveal">
+        <span class="icon-badge">{{ icon }}</span>
+        <h3>{{ title }}</h3>
+        <p>{{ summary }}</p>
+        <a href="{{ url_for('services_page') }}">View details</a>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-heading reveal">
+    <p class="eyebrow">Why Choose Us</p>
+    <h2>A premium process built for confidence.</h2>
+  </div>
+  <div class="value-grid">
+    {% for title, copy in why_choose_us %}
+      <article class="value-card reveal">
+        <span>{{ "%02d"|format(loop.index) }}</span>
+        <h3>{{ title }}</h3>
+        <p>{{ copy }}</p>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section trust-band">
+  <div class="section-heading centered reveal">
+    <p class="eyebrow">Why Clients Trust Us</p>
+    <h2>Premium interiors need trust before execution begins.</h2>
+  </div>
+  <div class="trust-grid">
+    <article class="trust-card reveal">
+      <strong>Founder-Led Decisions</strong>
+      <p>Key design choices are guided by Mary Kalpana's studio direction for a consistent premium outcome.</p>
+    </article>
+    <article class="trust-card reveal">
+      <strong>Clear Scope Control</strong>
+      <p>Budgets, materials, and project expectations are discussed early so the journey feels controlled.</p>
+    </article>
+    <article class="trust-card reveal">
+      <strong>Execution Accountability</strong>
+      <p>Design, sourcing, coordination, and finish checks stay connected through one interior process.</p>
+    </article>
+  </div>
+</section>
+
+<section class="section dark-band">
+  <div class="section-heading reveal">
+    <p class="eyebrow">Design Process</p>
+    <h2>From first conversation to final reveal.</h2>
+  </div>
+  <div class="workflow-grid">
+    {% for title in ["Discovery", "Concept", "Material Selection", "Execution", "Styling", "Handover"] %}
+      <article class="workflow-step reveal">
+        <span>{{ "%02d"|format(loop.index) }}</span>
+        <h3>{{ title }}</h3>
+        <p>Each stage is structured to protect the design intent, budget clarity, and final finish quality.</p>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section">
+  <div class="split-feature">
+    <div class="feature-copy reveal">
+      <p class="eyebrow">Work Flow</p>
+      <h2>A calm, professional workflow for premium clients.</h2>
+      <p>We begin with your goals, convert them into a practical design direction, refine finishes, coordinate execution, and hand over a space that feels complete.</p>
+      <ul class="gold-list">
+        <li>Consultation and design brief</li>
+        <li>Layout, concept, and material planning</li>
+        <li>Execution coordination and quality review</li>
+      </ul>
+    </div>
+    <div class="before-after reveal">
+      <div>
+        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=70" alt="Before interior renovation space" loading="lazy">
+        <span>Before</span>
+      </div>
+      <div>
+        <img src="https://images.unsplash.com/photo-1600607688969-a5bfcd646154?auto=format&fit=crop&w=900&q=80" alt="After luxury interior transformation" loading="lazy">
+        <span>After</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stats-section">
+  <div class="stat-item reveal"><strong data-counter="120">0</strong><span>Projects Completed</span></div>
+  <div class="stat-item reveal"><strong data-counter="95">0</strong><span>Happy Clients</span></div>
+  <div class="stat-item reveal"><strong data-counter="8">0</strong><span>Years of Experience</span></div>
+  <div class="stat-item reveal"><strong data-counter="4">0</strong><span>Cities Served</span></div>
+</section>
+
+<section class="section portfolio-strip">
+  <div class="section-heading reveal">
+    <p class="eyebrow">Portfolio Preview</p>
+    <h2>Luxury image gallery.</h2>
+  </div>
+  <div class="filter-row" aria-label="Portfolio categories">
+    {% for category in portfolio_categories[1:] %}
+      <a class="filter-chip" href="{{ url_for('portfolio') }}#{{ category|lower }}">{{ category }}</a>
+    {% endfor %}
+  </div>
+  <div class="portfolio-grid">
+    {% for item in portfolio[:4] %}
+      <article class="portfolio-card reveal">
+        <img src="{{ item.image }}" alt="{{ item.name }}" loading="lazy">
+        <div>
+          <span>{{ item.category }}</span>
+          <h3>{{ item.name }}</h3>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section dark-band">
+  <div class="section-heading centered reveal">
+    <p class="eyebrow">Testimonials</p>
+    <h2>Clients remember how the space made them feel.</h2>
+  </div>
+  <div class="testimonial-grid">
+    {% for item in testimonials %}
+      <article class="testimonial-card glass reveal">
+        <p>"{{ item.quote }}"</p>
+        <strong>{{ item.name }}</strong>
+        <span>{{ item.role }}</span>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="cta-band reveal">
+  <p class="eyebrow">Call To Action</p>
+  <h2>Let's Build Your Dream Space</h2>
+  <a class="btn primary" href="{{ url_for('contact') }}">Get Free Consultation</a>
+</section>
+{% endblock %}

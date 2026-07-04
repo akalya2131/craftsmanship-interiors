@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+
+{% block title %}{{ meta.title }}{% endblock %}
+
+{% block content %}
+<section class="page-hero compact">
+  <div class="page-hero-bg about-bg"></div>
+  <div class="page-hero-content reveal">
+    <p class="eyebrow">About the Company</p>
+    <h1>Luxury interiors shaped by story, purpose, and craftsmanship.</h1>
+  </div>
+</section>
+
+<section class="section split-feature">
+  <div class="feature-copy reveal">
+    <p class="eyebrow">Company Story</p>
+    <h2>Built for clients who want more than decoration.</h2>
+    <p>Craftsmanship Interiors was created to bring premium design thinking and dependable turnkey execution to homes and commercial spaces in Chennai. The studio focuses on refined design, practical function, and a smooth client experience from first brief to final handover.</p>
+  </div>
+  <div class="quote-card glass reveal">
+    <p>"Every beautiful space begins with a client who wants to live better."</p>
+    <strong>Mary Kalpana</strong>
+    <span>Founder, Craftsmanship Interiors</span>
+  </div>
+</section>
+
+<section class="section dark-band">
+  <div class="mission-grid">
+    <article class="process-card reveal">
+      <span>Mission</span>
+      <h3>Design with intention.</h3>
+      <p>To create premium interiors that improve lifestyle, express personality, and deliver lasting value.</p>
+    </article>
+    <article class="process-card reveal">
+      <span>Vision</span>
+      <h3>Become Chennai's trusted luxury interiors partner.</h3>
+      <p>To be recognized for refined design, quality execution, and client-first professionalism.</p>
+    </article>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-heading reveal">
+    <p class="eyebrow">Core Values</p>
+    <h2>The principles behind every project.</h2>
+  </div>
+  <div class="value-grid">
+    {% for value in ["Craftsmanship", "Clarity", "Elegance", "Accountability", "Functionality", "Trust"] %}
+      <article class="value-card reveal">
+        <span>{{ "%02d"|format(loop.index) }}</span>
+        <h3>{{ value }}</h3>
+        <p>We use this value to guide design decisions, client communication, material selection, and site execution.</p>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section split-feature">
+  <div class="image-panel reveal">
+    <img src="https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&w=1200&q=80" alt="Luxury interior studio mood board and materials" loading="lazy">
+  </div>
+  <div class="feature-copy reveal">
+    <p class="eyebrow">Founder Message</p>
+    <h2>A premium interior should feel personal, composed, and effortless.</h2>
+    <p>Mary Kalpana leads the studio with a focus on listening deeply, planning carefully, and delivering spaces that feel elegant without sacrificing everyday comfort.</p>
+    <p>The goal is simple: give every client a space that reflects their lifestyle and feels worthy of the investment.</p>
+  </div>
+</section>
+
+<section class="section dark-band">
+  <div class="section-heading reveal">
+    <p class="eyebrow">Timeline</p>
+    <h2>From idea to handover.</h2>
+  </div>
+  <div class="timeline">
+    {% for title in ["Discovery Call", "Site Visit", "Design Concept", "Material Finalization", "Execution", "Handover"] %}
+      <div class="timeline-item reveal">
+        <span>{{ loop.index }}</span>
+        <h3>{{ title }}</h3>
+        <p>A clear milestone that keeps the project moving with structure and confidence.</p>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-heading centered reveal">
+    <p class="eyebrow">Team Section</p>
+    <h2>A focused team for design, coordination, and execution.</h2>
+  </div>
+  <div class="team-grid">
+    <article class="team-card glass reveal">
+      <strong>Mary Kalpana</strong>
+      <span>Founder & Design Lead</span>
+    </article>
+    <article class="team-card glass reveal">
+      <strong>Design Team</strong>
+      <span>Space Planning & Material Direction</span>
+    </article>
+    <article class="team-card glass reveal">
+      <strong>Execution Partners</strong>
+      <span>Site Coordination & Quality Finish</span>
+    </article>
+  </div>
+</section>
+{% endblock %}
